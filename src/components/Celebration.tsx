@@ -1,6 +1,6 @@
 import { useMemo, type CSSProperties } from 'react'
 
-const COLORS = ['#e9c46a', '#f4dc9c', '#fff6dc', '#ef8a80', '#9fb4ff', '#d9a93f']
+const COLORS = ['#e9c46a', '#f4dc9c', '#fff6dc', '#ffffff', '#b8922c', '#d9a93f']
 
 // Deterministic pseudo-random so a given seed always looks the same.
 function rand(seed: number) {

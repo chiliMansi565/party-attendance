@@ -95,7 +95,7 @@ export function LivePage() {
       <Stars count={60} />
 
       {/* top bar */}
-      <header className="relative z-10 flex items-start justify-between px-[3vw] pt-[2.5vh]">
+      <header className="relative z-10 flex items-start justify-between bg-gradient-to-b from-night-950/85 via-night-950/50 to-transparent px-[3vw] pt-[2.5vh] pb-[4vh]">
         <div>
           <p className="flex items-center gap-2 text-[clamp(0.7rem,1vw,1.1rem)] font-semibold tracking-[0.3em] text-gold-400 uppercase">
             <Sparkle className="h-[0.9em] w-[0.9em]" /> {EVENT.name}
@@ -152,16 +152,17 @@ export function LivePage() {
 
 function WelcomeCard({ arrival, seconds, waiting }: { arrival: Arrival; seconds: number; waiting: number }) {
   // shrink very long names so they still fit on one or two lines
-  const size = arrival.name.length > 28 ? 'text-[clamp(2.5rem,6.5vw,7.5rem)]'
-    : arrival.name.length > 18 ? 'text-[clamp(3rem,8vw,9.5rem)]'
-    : 'text-[clamp(3.5rem,10vw,12rem)]'
+  // (all caps Montserrat is wide, so these are a little smaller than you'd think)
+  const size = arrival.name.length > 28 ? 'text-[clamp(2.2rem,5vw,6rem)]'
+    : arrival.name.length > 18 ? 'text-[clamp(2.6rem,6.5vw,8rem)]'
+    : 'text-[clamp(3rem,8vw,10rem)]'
 
   return (
     <>
       <Confetti seed={arrival.id} />
       <div className="relative w-full animate-welcome text-center">
-        <p className="font-display text-[clamp(1.5rem,3.2vw,4rem)] font-light text-cream-soft italic">Welcome,</p>
-        <h1 className={`gold-text mt-[1vh] animate-shimmer font-display leading-[1.02] font-semibold tracking-tight [text-wrap:balance] ${size}`}>
+        <p className="text-[clamp(1.5rem,3.2vw,4rem)] font-medium tracking-[0.2em] text-cream uppercase">Welcome</p>
+        <h1 className={`gold-text poster-title mt-[1vh] animate-shimmer leading-[1.05] [text-wrap:balance] ${size}`}>
           {arrival.name}
         </h1>
         <p className="mt-[4vh] inline-flex items-center gap-3 rounded-full border border-gold-400/50 bg-night-950/40 px-[2.2vw] py-[1.2vh] text-[clamp(1.1rem,2.2vw,2.6rem)] font-semibold tracking-wide text-gold-300">
@@ -182,19 +183,20 @@ function WelcomeCard({ arrival, seconds, waiting }: { arrival: Arrival; seconds:
 
 function Idle() {
   return (
-    <div className="flex w-full animate-rise flex-col items-center gap-[5vh] text-center lg:flex-row lg:justify-center lg:gap-[6vw] lg:text-left">
-      <div className="max-w-[50vw]">
-        <p className="font-display text-[clamp(1.2rem,2.4vw,3rem)] text-cream-soft italic">{EVENT.tagline}</p>
-        <h1 className="gold-text mt-[1.5vh] animate-shimmer font-display text-[clamp(3rem,7vw,8.5rem)] leading-[1] font-semibold tracking-tight">
-          {EVENT.name}
-        </h1>
-        <p className="mt-[3vh] text-[clamp(1rem,1.6vw,2rem)] text-cream">
-          Scan the code to check in, then watch for your name ✨
-        </p>
+    // laid out like the poster: everything centred in the empty middle of the artwork
+    <div className="flex w-full max-w-[52vw] animate-rise flex-col items-center text-center">
+      <h1 className="gold-text poster-title animate-shimmer text-[clamp(2.2rem,min(4.6vw,8vh),6rem)] leading-[1.08]">
+        {EVENT.name}
+      </h1>
+      <p className="mt-[2.5vh] text-[clamp(1rem,min(1.8vw,3.2vh),2.2rem)] leading-snug font-medium text-cream">
+        {EVENT.date}<br />{EVENT.venue}
+      </p>
+      <div className="mt-[3.5vh] rounded-[1.4vw] bg-white p-[1vw] shadow-glow">
+        <QrCode value={checkInUrl()} className="h-[min(26vh,20vw)] w-[min(26vh,20vw)]" />
       </div>
-      <div className="shrink-0 rounded-[2vw] bg-white p-[1.2vw] shadow-glow">
-        <QrCode value={checkInUrl()} className="h-[min(30vh,22vw)] w-[min(30vh,22vw)]" />
-      </div>
+      <p className="mt-[2vh] text-[clamp(0.9rem,min(1.3vw,2.3vh),1.7rem)] text-cream-soft">
+        Scan to check in, then watch for your name ✨
+      </p>
     </div>
   )
 }

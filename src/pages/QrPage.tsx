@@ -18,8 +18,8 @@ export function QrPage() {
         <p className="flex items-center gap-2 text-sm font-semibold tracking-[0.3em] text-gold-600 uppercase">
           <Sparkle className="h-3.5 w-3.5" /> Welcome <Sparkle className="h-3.5 w-3.5" />
         </p>
-        <h1 className="mt-3 font-display text-5xl leading-tight font-semibold sm:text-6xl">{EVENT.name}</h1>
-        <p className="mt-2 font-display text-xl text-ink-soft italic">{EVENT.tagline}</p>
+        <h1 className="poster-title mt-3 text-5xl leading-tight sm:text-6xl">{EVENT.name}</h1>
+        <p className="mt-3 text-xl font-medium text-ink-soft">{EVENT.date} · {EVENT.venue}</p>
 
         <div className="mt-10 rounded-3xl border-4 border-gold-400 bg-white p-5 shadow-card">
           <QrCode value={url} className="h-72 w-72 sm:h-80 sm:w-80" />

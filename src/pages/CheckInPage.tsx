@@ -96,10 +96,10 @@ export function CheckInPage() {
         <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-gold-400 uppercase">
           <Sparkle className="h-3 w-3" /> Guest check-in <Sparkle className="h-3 w-3" />
         </p>
-        <h1 className="gold-text mt-3 animate-shimmer font-display text-4xl leading-tight font-semibold sm:text-5xl">
+        <h1 className="gold-text poster-title mt-3 animate-shimmer text-4xl leading-tight sm:text-5xl">
           {EVENT.name}
         </h1>
-        <p className="mt-2 font-display text-lg text-cream-soft italic">{EVENT.tagline}</p>
+        <p className="mt-3 text-base font-medium text-cream">{EVENT.date}<br />{EVENT.venue}</p>
       </header>
 
       <div className="mt-8 animate-rise rounded-3xl border border-white/10 bg-night-800/70 p-6 shadow-glow backdrop-blur [animation-delay:120ms] sm:p-8">
@@ -255,12 +255,12 @@ function Welcome({ done, onAnother }: { done: Done; onAnother: () => void }) {
         <p className="mt-6 text-xs font-semibold tracking-[0.25em] text-gold-400 uppercase">
           {done.fresh ? "You're checked in" : 'Already checked in'}
         </p>
-        <h1 className="gold-text mt-3 animate-shimmer font-display text-5xl leading-tight font-semibold">
+        <h1 className="gold-text poster-title mt-3 animate-shimmer text-4xl leading-tight">
           Welcome, {firstName}!
         </h1>
         <p className="mt-3 text-lg text-cream">{done.name}</p>
         <p className="mt-1 inline-block rounded-full border border-gold-400/40 px-3 py-1 text-sm text-gold-300">{done.department}</p>
-        <p className="mt-8 font-display text-xl text-cream-soft italic">
+        <p className="mt-8 font-display text-xl text-cream-soft">
           {done.fresh ? 'Look up at the big screen ✨' : `Checked in at ${formatTime(done.at)}. Enjoy the party!`}
         </p>
       </div>

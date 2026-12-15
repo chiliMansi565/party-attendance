@@ -60,7 +60,7 @@ export function LoginPage() {
         <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-gold-400 uppercase">
           <Sparkle className="h-3 w-3" /> Organizers
         </p>
-        <h1 className="mt-2 font-display text-3xl font-semibold">{EVENT.name}</h1>
+        <h1 className="poster-title mt-2 text-2xl">{EVENT.name}</h1>
         <p className="mt-1 text-sm text-cream-soft">Sign in to manage the guest list and the big screen.</p>
 
         {!isSupabaseConfigured && (

@@ -1,34 +1,35 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   "Midnight gala" theme: deep night blue, champagne gold, warm cream.
+   Theme from the SDE-PH Year-End Party poster: deep emerald, spotlight
+   gold, white Montserrat. ("night-*" are the dark greens.)
    Guest phone + big screen are dark; the admin page is light paper.
    ------------------------------------------------------------------ */
 @theme {
-  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
-  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-night-950: #070a17;
-  --color-night-900: #0b1022;
-  --color-night-800: #141b36;
-  --color-night-700: #212a4e;
-  --color-night-600: #36406b;
+  --color-night-950: #01140c;
+  --color-night-900: #022014;
+  --color-night-800: #06301e;
+  --color-night-700: #0c4429;
+  --color-night-600: #175c37;
 
-  --color-gold-300: #f4dc9c;
-  --color-gold-400: #e9c46a;
-  --color-gold-500: #d9a93f;
-  --color-gold-600: #b5862a;
+  --color-gold-300: #f8e49a;
+  --color-gold-400: #efd06a;
+  --color-gold-500: #dcb648;
+  --color-gold-600: #b8922c;
 
-  --color-cream: #f7f1e3;
-  --color-cream-soft: #c9c3b4;
-  --color-cream-faint: #8d8a9e;
+  --color-cream: #ffffff;
+  --color-cream-soft: #d3dfd6;
+  --color-cream-faint: #8fa99a;
 
-  --color-paper: #f6f3ec;
-  --color-card: #fffdf8;
-  --color-line: #e1dacb;
-  --color-ink: #161a2e;
-  --color-ink-soft: #4d5168;
-  --color-ink-faint: #8b8ea0;
+  --color-paper: #f4f5ef;
+  --color-card: #ffffff;
+  --color-line: #dde2d6;
+  --color-ink: #0a2618;
+  --color-ink-soft: #3f5a4b;
+  --color-ink-faint: #82978a;
 
   --color-rose-400: #ef8a80;
   --color-moss-600: #3f7a4a;
@@ -37,7 +38,7 @@
   --color-danger-50: #fcecea;
 
   --shadow-card: 0 1px 0 rgb(22 26 46 / 0.04), 0 8px 24px -12px rgb(22 26 46 / 0.2);
-  --shadow-glow: 0 0 0 1px rgb(233 196 106 / 0.25), 0 20px 60px -20px rgb(233 196 106 / 0.35);
+  --shadow-glow: 0 0 0 1px rgb(239 208 106 / 0.25), 0 20px 60px -20px rgb(239 208 106 / 0.35);
 
   --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   @keyframes rise {
@@ -81,14 +82,14 @@
   select {
     -webkit-appearance: none;
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9c46a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23efd06a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.9rem center;
     background-size: 1.1rem;
     padding-right: 2.75rem;
   }
   .theme-light select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234d5168' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f5a4b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   }
 
   input[type="text"], input[type="email"], input[type="password"], input[type="search"], textarea {
@@ -110,18 +111,36 @@
   }
 }
 
-/* night sky backdrop used by the guest form and the big screen */
+/* poster backdrop (dancers + spotlights) used by the guest form and the big screen.
+   The middle is darkened so names stay readable over the artwork. */
 .gala-bg {
   background:
-    radial-gradient(ellipse 80% 55% at 50% -5%, rgb(233 196 106 / 0.18), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 100% 100%, rgb(239 138 128 / 0.10), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 0% 100%, rgb(80 100 200 / 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 60% at 50% 50%, rgb(2 32 20 / 0.82), rgb(2 32 20 / 0.35) 75%, transparent),
+    url("./assets/theme.webp") center / cover no-repeat,
     var(--color-night-900);
+}
+/* phones: the poster is landscape and its middle is empty, so show the
+   dancers on the left side along the bottom and fade it into green above */
+@media (max-aspect-ratio: 1/1) {
+  .gala-bg {
+    background:
+      linear-gradient(to bottom, var(--color-night-900) 38%, rgb(2 32 20 / 0.45) 70%, rgb(2 32 20 / 0.2)),
+      url("./assets/theme.webp") 0% 100% / auto 62% no-repeat,
+      var(--color-night-900);
+  }
+}
+
+/* the poster's look: bold, all caps, wide Montserrat */
+.poster-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .gold-text {
-  background: linear-gradient(100deg, var(--color-gold-500) 0%, var(--color-gold-300) 30%, #fff6dc 50%, var(--color-gold-300) 70%, var(--color-gold-500) 100%);
-    background-size: 200% 100%;
+  background: linear-gradient(100deg, var(--color-gold-500) 0%, var(--color-gold-400) 30%, #fff3c4 50%, var(--color-gold-400) 70%, var(--color-gold-500) 100%);
+  background-size: 200% 100%;
   /* room for descenders (y, g, j): the gradient only paints inside the box */
   padding-bottom: 0.18em;
   margin-bottom: -0.18em;
