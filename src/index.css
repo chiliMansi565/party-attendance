@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   "Midnight gala" theme: deep night blue, champagne gold, warm cream.
+   Guest phone + big screen are dark; the admin page is light paper.
+   ------------------------------------------------------------------ */
+@theme {
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-night-950: #070a17;
+  --color-night-900: #0b1022;
+  --color-night-800: #141b36;
+  --color-night-700: #212a4e;
+  --color-night-600: #36406b;
+
+  --color-gold-300: #f4dc9c;
+  --color-gold-400: #e9c46a;
+  --color-gold-500: #d9a93f;
+  --color-gold-600: #b5862a;
+
+  --color-cream: #f7f1e3;
+  --color-cream-soft: #c9c3b4;
+  --color-cream-faint: #8d8a9e;
+
+  --color-paper: #f6f3ec;
+  --color-card: #fffdf8;
+  --color-line: #e1dacb;
+  --color-ink: #161a2e;
+  --color-ink-soft: #4d5168;
+  --color-ink-faint: #8b8ea0;
+
+  --color-rose-400: #ef8a80;
+  --color-moss-600: #3f7a4a;
+  --color-moss-50: #e8f2e9;
+  --color-danger-600: #b3261e;
+  --color-danger-50: #fcecea;
+
+  --shadow-card: 0 1px 0 rgb(22 26 46 / 0.04), 0 8px 24px -12px rgb(22 26 46 / 0.2);
+  --shadow-glow: 0 0 0 1px rgb(233 196 106 / 0.25), 0 20px 60px -20px rgb(233 196 106 / 0.35);
+
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  --animate-welcome: welcome 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  @keyframes welcome {
+    from { opacity: 0; transform: translateY(40px) scale(0.96); filter: blur(8px); }
+    to   { opacity: 1; transform: none; filter: none; }
+  }
+  --animate-shimmer: shimmer 3.5s linear infinite;
+  @keyframes shimmer {
+    from { background-position: 200% 50%; }
+    to   { background-position: -200% 50%; }
+  }
+  --animate-twinkle: twinkle 3s ease-in-out infinite;
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.7); }
+    50%      { opacity: 1;    transform: scale(1); }
+  }
+  --animate-progress: progress linear both;
+  @keyframes progress {
+    from { transform: scaleX(1); }
+    to   { transform: scaleX(0); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    background: var(--color-night-900);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+  }
+
+  /* inputs on the dark guest form keep light native pickers readable */
+  select option { color: var(--color-ink); background: #fff; }
+
+  select {
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9c46a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 1.1rem;
+    padding-right: 2.75rem;
+  }
+  .theme-light select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234d5168' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  input[type="text"], input[type="email"], input[type="password"], input[type="search"], textarea {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-400);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* night sky backdrop used by the guest form and the big screen */
+.gala-bg {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -5%, rgb(233 196 106 / 0.18), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgb(239 138 128 / 0.10), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 100%, rgb(80 100 200 / 0.14), transparent 70%),
+    var(--color-night-900);
+}
+
+.gold-text {
+  background: linear-gradient(100deg, var(--color-gold-500) 0%, var(--color-gold-300) 30%, #fff6dc 50%, var(--color-gold-300) 70%, var(--color-gold-500) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* confetti pieces: position/colour/timing come from inline CSS variables */
+.confetti {
+  position: absolute;
+  top: -5vh;
+  left: var(--x);
+  width: var(--w);
+  height: calc(var(--w) * 0.45);
+  background: var(--c);
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-fall var(--d) cubic-bezier(0.25, 0.6, 0.4, 1) var(--delay) both;
+}
+@keyframes confetti-fall {
+  0%   { opacity: 0; transform: translate3d(0, 0, 0) rotate(0); }
+  8%   { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--drift), 110vh, 0) rotate(var(--rot)); }
+}
+
+@media print {
+  html, body { background: #fff !important; }
+  .no-print { display: none !important; }
+}
