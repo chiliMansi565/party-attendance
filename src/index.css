@@ -121,7 +121,10 @@
 
 .gold-text {
   background: linear-gradient(100deg, var(--color-gold-500) 0%, var(--color-gold-300) 30%, #fff6dc 50%, var(--color-gold-300) 70%, var(--color-gold-500) 100%);
-  background-size: 200% 100%;
+    background-size: 200% 100%;
+  /* room for descenders (y, g, j): the gradient only paints inside the box */
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
